@@ -1,0 +1,19 @@
+# Dependencias: se reinstalan solas con iniciar_proyecto.bat
+backend/venv/
+frontend/node_modules/
+__pycache__/
+*.pyc
+
+# Se descargan automaticamente la primera vez que arranca el proyecto
+backend/static/
+frontend/public/fonts/
+
+# Descargas de modelo a medias.
+# OJO: el modelo ligero (ia_brawl_stars.pkl, ~40 MB) SI se sube al repo para que
+# funcione nada mas clonar. GitHub rechaza archivos de mas de 100 MB: si algun dia
+# pones aqui un modelo mas pesado, no lo commitees (usa Releases o Git LFS).
+backend/ml_model/*.part
+
+# Configuracion local / claves (usa .env.example como plantilla)
+backend/.env
+frontend/.env

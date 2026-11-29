@@ -1,0 +1,49 @@
+CÓMO INSTALAR TU IA AQUÍ
+=========================
+
+Esta carpeta debe contener 2 archivos para que tu IA propia funcione:
+
+1. ia_brawl_stars.pkl
+   -> Tu modelo entrenado (RandomForestClassifier). La version incluida en el
+      repo es la ligera (~40 MB, ver NOTA al final); el original pesa ~975 MB.
+   -> Si quieres usar el original, copialo aqui a mano (sin commitearlo: GitHub
+      no admite archivos de mas de 100 MB).
+
+2. columnas_entrenamiento.pkl
+   -> Ya está incluido en el repo (pesa poco), no tienes que hacer nada.
+
+Si prefieres tener estos archivos en otra carpeta de tu ordenador
+(por ejemplo porque los tienes en otro disco), no hace falta que los
+muevas: define la variable de entorno IA_MODEL_DIR apuntando a esa
+carpeta, por ejemplo en backend/.env:
+
+    IA_MODEL_DIR=C:/ruta/donde/tengas/tus/pkl
+
+OPCION B - descarga automatica (sin copiar nada a mano):
+   Si tienes el .pkl alojado en algun sitio, pon en backend/.env
+       IA_MODEL_URL=<enlace directo al archivo>
+   (y opcionalmente IA_MODEL_SHA256=<hash> para verificarlo). El backend lo
+   descarga solo la primera vez (reanuda si se corta) y despues lo usa en local.
+
+Una vez copiado el .pkl, instala las dependencias que faltan
+(scikit-learn y joblib ya están añadidas a requirements.txt):
+
+    cd backend
+    pip install -r requirements.txt
+
+Y arranca el servidor como siempre (uvicorn / arrancar_servidor.py).
+Si al arrancar ves en la consola:
+
+    ✅ IA propia cargada correctamente desde ...
+
+todo está listo. Si ves un ❌, revisa que los dos archivos estén en
+esta carpeta con esos nombres exactos.
+
+NOTA SOBRE ia_brawl_stars.pkl QUE VIENE EN ESTE ZIP
+   Es tu mismo modelo (RandomForest, 250 arboles) guardado en una version de
+   solo-inferencia y comprimida (LZMA): ocupa ~40 MB en vez de ~975 MB. Da
+   EXACTAMENTE las mismas predicciones (verificado bit a bit) y se carga igual
+   con joblib.load, solo tarda ~3 s mas en arrancar. Se han puesto a cero los
+   datos de entrenamiento que no intervienen al predecir (impureza, recuentos y
+   valores de nodos internos), asi que NO sirve para reentrenar ni para ver
+   feature_importances_. Conserva tu .pkl original por si lo necesitas.

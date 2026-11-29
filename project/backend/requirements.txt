@@ -1,0 +1,14 @@
+# Versiones fijadas = las del entorno donde el proyecto funciona (Python 3.14).
+# El modelo .pkl es de scikit-learn 1.9.x: si cambia la version mayor/menor,
+# joblib.load puede fallar o dar predicciones distintas, por eso va fijada.
+fastapi==0.110.1
+starlette==0.37.2
+uvicorn==0.25.0
+pydantic==2.13.5
+python-dotenv==1.2.3
+requests==2.34.2
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
